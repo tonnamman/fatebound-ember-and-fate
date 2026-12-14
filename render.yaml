@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: fatebound-ember-and-fate
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
